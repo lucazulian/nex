@@ -136,6 +136,13 @@ documentation  one page per feature
 packaging      macOS Info.plist, the Nix package, the image of `make ci-linux`
 ```
 
+## Sponsoring
+
+Nex is free software under the GPLv3, written and maintained in spare time. If it helps you see
+what your machine sends and receives, you can
+[sponsor its development](https://github.com/sponsors/lucazulian): it goes toward prebuilt
+releases, more platforms and faster fixes.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).

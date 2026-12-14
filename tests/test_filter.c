@@ -44,6 +44,8 @@ TEST(filter_empty_keeps_everything) {
     Str error;
     CHECK(filter_is_all(filter_compile(a, S(""), &error)));
     CHECK(!filter_is_all(filter_compile(a, S("tcp"), &error)));
+    // No text at all, as from a NULL string: NULL + 0 is undefined in C, so it must not be made.
+    CHECK(filter_is_all(filter_compile(a, (Str){0}, &error)));
     arena_free(a);
 }
 

@@ -130,9 +130,12 @@ TEST(engine_runs_the_demo_against_a_given_clock) {
     engine_take(e, &batch, 100000, T0 + 5 * SEC);
     CHECK(batch.packets.len > 50);
     usize first = batch.packets.len;
-    // Taking less than there is leaves the rest for later.
+    // Taking less than there is leaves the rest for later. No payloads are kept here, so the
+    // queue's bytes were never allocated: splitting them must not compute NULL + 0, which
+    // UBSan reports (AppleClang 17 in CI does; not every clang version does).
     engine_take(e, &batch, 10, T0 + 10 * SEC);
     CHECK_EQ(batch.packets.len, 10);
+    CHECK_EQ(batch.bytes.len, 0);
     CHECK(engine_pending(e));
     CHECK(first > 0);
     engine_batch_free(&batch);

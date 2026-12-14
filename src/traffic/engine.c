@@ -349,14 +349,18 @@ void engine_take(Engine *e, EngineBatch *batch, u32 max, u64 now_ns) {
         // The first n packets, and the bytes before the first of the others.
         usize split = e->queue.packets.items[n].bytes_at;
         array_append(&batch->packets, e->queue.packets.items, n);
-        array_append(&batch->bytes, e->queue.bytes.items, split);
         memmove(e->queue.packets.items, e->queue.packets.items + n,
                 (e->queue.packets.len - n) * sizeof *e->queue.packets.items);
         e->queue.packets.len -= n;
-        memmove(e->queue.bytes.items, e->queue.bytes.items + split, e->queue.bytes.len - split);
-        e->queue.bytes.len -= split;
-        for (usize i = 0; i < e->queue.packets.len; i++)
-            e->queue.packets.items[i].bytes_at -= (u32)split;
+        // With no payloads kept the byte array was never allocated: its items are NULL, and
+        // even NULL + 0 is undefined in C, so nothing is computed from them then.
+        if (split) {
+            array_append(&batch->bytes, e->queue.bytes.items, split);
+            memmove(e->queue.bytes.items, e->queue.bytes.items + split, e->queue.bytes.len - split);
+            e->queue.bytes.len -= split;
+            for (usize i = 0; i < e->queue.packets.len; i++)
+                e->queue.packets.items[i].bytes_at -= (u32)split;
+        }
     }
     batch->undecoded = e->queue.undecoded;
     e->queue.undecoded = 0;

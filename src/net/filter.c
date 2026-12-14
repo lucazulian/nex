@@ -61,8 +61,7 @@ static void advance(Parser *p) {
         p->at++;
     p->tok_at = p->at;
     if (p->at >= t.len) {
-        p->tok =
-            (Str){t.ptr + t.len, 0}; // mutate: ignore (an empty token: its pointer is not read)
+        p->tok = str_sub(t, t.len, t.len); // empty; a text of NULL stays NULL, not NULL + 0
         return;
     }
     usize start = p->at;

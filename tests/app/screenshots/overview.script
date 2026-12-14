@@ -1,0 +1,7 @@
+# documentation/screenshots/overview.png: the demo, a burst of the CDN in the chart.
+size 1280 800
+action start-demo
+advance 45000
+wait 2000
+shot @DIR@/overview.bmp
+quit

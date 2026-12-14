@@ -1,0 +1,13 @@
+# documentation/screenshots/capture-file.png: a capture file read with a filter, its HTTPS
+# connections searched in Inspect.
+size 1280 800
+text tcp or udp port 443
+action start-file:@DIR@/sample.pcap
+settle
+action tab-inspect
+action focus-search
+text service:https
+action sort:2
+wait 2000
+shot @DIR@/capture-file.bmp
+quit

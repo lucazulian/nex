@@ -1,0 +1,17 @@
+# `make live-check`: a real capture on the default adapter for five seconds, while the Makefile
+# makes some traffic (curl to https://example.com). Needs the privilege to capture
+# (documentation/capturing.md).
+size 1280 800
+action start-capture
+expect state running
+wait 5000
+expect-not packets 0
+expect-not hosts 0
+# The server name of curl's TLS hello, read from its conversation.
+action tab-inspect
+action focus-search
+text example.com
+expect-not rows 0
+action stop-capture
+expect state stopped
+quit

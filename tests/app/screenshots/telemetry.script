@@ -1,0 +1,20 @@
+# documentation/screenshots/telemetry.png: the telemetry panel on its Metrics page, after half
+# a minute with the demo, a few actions and a capture file read.
+size 1280 800
+action start-demo
+advance 30000
+action tab-inspect
+action sort:1
+key down
+wait 5000
+action tab-overview
+action toggle-chart-unit
+action toggle-chart-unit
+wait 10000
+action toggle-telemetry
+wait 2000
+shot @DIR@/telemetry.bmp
+action telemetry-page:1
+wait 1000
+shot @DIR@/telemetry-events.bmp
+quit

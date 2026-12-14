@@ -1,0 +1,14 @@
+# documentation/screenshots/notifications.png: alerts raised by the demo's bursts.
+size 1280 800
+field bytes_threshold 1000000
+action apply-bytes-threshold
+action start-demo
+action toggle-favorite:0
+advance 4000
+field bytes_threshold 1000000
+action toggle-favorite:2
+advance 70000
+action tab-notices
+wait 2000
+shot @DIR@/notifications.bmp
+quit

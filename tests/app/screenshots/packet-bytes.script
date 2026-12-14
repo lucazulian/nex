@@ -1,0 +1,15 @@
+# documentation/screenshots/packet-bytes.png: a TLS ClientHello in the flow, its bytes under
+# it: the server name readable in clear.
+size 1280 800
+action start-demo
+advance 45000
+action tab-inspect
+action focus-search
+text api.example
+action filter-protocol:1
+action sort:3
+key down
+pick-note ClientHello
+wait 2000
+shot @DIR@/packet-bytes.bmp
+quit

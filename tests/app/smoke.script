@@ -1,0 +1,129 @@
+# The smoke test: `make smoke`. The demo, then a capture file read with a filter, driven as a
+# person would, each step checked. @DIR@ is the smoke folder under build/.
+size 1280 800
+expect page start
+expect focus filter
+
+# A filter with a mistake cannot start; fixed, it can.
+text udp prt 53
+expect-match filter_error column 5
+key cmd-backspace
+text udp port 53
+expect filter_error 
+
+# Where exports go, and an alert over a megabyte a second.
+field export_dir @DIR@/export
+action apply-export-dir
+field bytes_threshold 1000000
+action apply-bytes-threshold
+
+# The demo: its own traffic, whatever the filter says.
+key cmd-backspace
+action start-demo
+expect source demo
+expect state running
+expect tab Overview
+advance 8000
+expect top_service https
+expect notices 0
+
+# The CDN's burst, ten seconds in, goes over the threshold.
+advance 24000
+expect top_host cdn.example.net
+expect-not notices 0
+expect-not unseen 0
+action tab-notices
+expect unseen 0
+
+# Inspect: sort, search, choose, make a favorite.
+action tab-inspect
+action sort:1
+action focus-search
+text api.example
+expect-match row0 TCP 192.0.2.10:443
+action select-conn:0
+expect-not selected none
+action toggle-favorite:0
+expect favorites 1
+# What its application says: the server name of its TLS hello, its conversation, its bytes.
+expect app_host api.example.com
+expect-match flow_note TLS ClientHello api.example.com
+expect-not conversation 0
+action detail-page:1
+expect detail_page conversation
+action conversation-hex:1
+action detail-page:0
+# Its flow: the packets as they come, held still by scrolling, live again at the top.
+expect detail_page flow
+expect flow_state live
+expect-not flow 0
+scroll 1100 650 60
+expect flow_state held
+scroll 1100 650 -500
+expect flow_state live
+action detail-page:2
+expect detail_page details
+action detail-page:0
+key escape
+key escape
+expect selected none
+
+# The view: thumbnail, theme, sidebar, chart unit, text size.
+action toggle-thumbnail
+expect thumbnail on
+key escape
+expect thumbnail off
+action theme:2
+expect theme nex-light
+action theme:1
+action toggle-sidebar
+expect sidebar off
+action toggle-sidebar
+action toggle-chart-unit
+expect chart_unit packets
+key cmd-=
+expect font_size 14
+key cmd--
+expect font_size 13
+
+# The performance panel, from the status bar's meters, closed with Escape.
+click-on toggle-performance
+expect performance on
+key escape
+expect performance off
+
+# The telemetry: what the session measured and logged, from the Input button.
+expect-not tel_series 0
+expect-not tel_events 0
+action toggle-telemetry
+expect telemetry on
+action telemetry-page:1
+action toggle-performance
+expect telemetry off
+key escape
+expect performance off
+
+# Recording, started and stopped while it runs; then the report.
+action toggle-record
+expect recording on
+advance 2000
+action toggle-record
+expect recording off
+action export-report
+expect-match status connections written to
+
+# A capture file, read whole, with a filter.
+action new-capture
+expect page start
+text tcp
+action start-file:@DIR@/sample.pcap
+settle
+expect state finished
+expect source file
+expect-match row0 TCP
+action filter-protocol:2
+expect rows 0
+action filter-protocol:0
+action close-capture
+expect page start
+quit

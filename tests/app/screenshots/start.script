@@ -1,0 +1,6 @@
+# documentation/screenshots/start.png: the start page, a filter typed.
+size 1280 800
+text tcp or udp port 53
+wait 2000
+shot @DIR@/start.bmp
+quit

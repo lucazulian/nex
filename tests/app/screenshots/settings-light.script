@@ -1,0 +1,9 @@
+# documentation/screenshots/settings-light.png: the Settings tab in nex-light.
+size 1280 800
+action theme:2
+action start-demo
+advance 5000
+action tab-settings
+wait 2000
+shot @DIR@/settings-light.bmp
+quit

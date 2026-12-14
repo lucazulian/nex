@@ -1,0 +1,11 @@
+# documentation/screenshots/inspect.png: the connections by bytes, one in detail.
+size 1280 800
+action start-demo
+advance 45000
+action toggle-favorite:1
+action tab-inspect
+action sort:1
+action select-conn:1
+wait 2000
+shot @DIR@/inspect.bmp
+quit

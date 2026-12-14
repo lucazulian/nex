@@ -1,0 +1,88 @@
+// settings.example.jsonc: every key Nex reads from settings.json, with example values.
+//
+// Copy it to the configuration folder as settings.json:
+//   $NEX_CONFIG_DIR/settings.json, else $XDG_CONFIG_HOME/nex/settings.json,
+//   else ~/.config/nex/settings.json
+//
+// Comments and trailing commas are allowed when Nex reads the file. Every key is optional: a
+// missing key keeps the default, an unknown key or a value of the wrong type is ignored, a
+// number out of range is clamped, and a file that does not parse gives the defaults (the
+// terminal says why). The file is read once, at start, and Nex writes it again, without these
+// comments, each time a setting changes in the window or a capture starts.
+//
+// "default:" in a comment is the value used when the key is absent.
+{
+    // --- Appearance -----------------------------------------------------------------
+
+    // A built-in theme (documentation/themes.md), or "system": nex-dark or nex-light as the
+    // system is. An unknown name gives nex-dark. default: "system"
+    "theme": "nord-dark",
+    "font_size": 14,                    // points, 9..24; default: 13
+    "sidebar": true,                    // default: true (Cmd+B)
+    "frame_meter": false,               // frame time and rate in the status bar; default: true
+
+    // --- Capture --------------------------------------------------------------------
+
+    "capture": {
+        "device": "en0",                // the adapter chosen at start; "" for the system's
+                                        // likely one; default: "" (written at each capture)
+        "filter": "not arp",            // the start page's filter; default: "" (written at
+                                        // each capture; documentation/filters.md)
+        "promiscuous": false,           // other machines' frames too; default: false
+        "snaplen": 65535,               // bytes kept of each frame, 64..262144; default: 262144
+        // What packets carry, in memory while the capture is open (payloads.md):
+        "payload_bytes": 256, // bytes kept of each packet's payload, 0..1024; default: 256
+        "dissect": true,      // DNS, HTTP, TLS and QUIC read in clear; default: true
+        "streams": true,      // TCP and UDP conversations put back together; default: true
+        "stream_kb": 256,     // kept of each direction of one, 16..16384; default: 256
+        "streams_mb": 128     // kept of all of them, 8..2048; default: 128
+    },
+
+    // --- Notifications ------------------------------------------------------------
+
+    "notifications": {
+        // More than threshold packets in one second, in and out together.
+        // threshold: 1..1000000000000; default: { "enabled": false, "threshold": 1000 }
+        "packets": { "enabled": true, "threshold": 5000 },
+        // More than threshold bytes in one second.
+        // default: { "enabled": false, "threshold": 10000000 }
+        "bytes": { "enabled": true, "threshold": 50000000 },
+        "favorites": true,              // a favorite seen, again after a minute; default: true
+        "blacklisted": true,            // a blacklisted host seen; default: true
+        "sound": false,                 // the system's alert sound (macOS); default: false
+        "system": true,                 // a notification when Nex is not in front; default: true
+    },
+
+    // --- Hosts --------------------------------------------------------------------
+
+    "hosts": {
+        "reverse_dns": true,            // names from the system's resolver; default: true
+        // MaxMind DB files: DB-IP Lite or GeoLite2. Paths as written (no ~). default: ""
+        "country_db": "/Users/me/geo/dbip-country-lite-2026-12.mmdb",
+        "asn_db": "/Users/me/geo/dbip-asn-lite-2026-12.mmdb",
+        // One address or ADDRESS/BITS a line, '#' for comments. default: ""
+        "blacklist": "/Users/me/geo/blacklist.txt",
+        // At most 64 addresses; others are dropped. default: []
+        "favorites": ["192.0.2.10", "2001:db8:4860::8888"],
+    },
+
+    // --- Chart --------------------------------------------------------------------
+
+    "chart": {
+        "seconds": 300,                 // 30..3600; the buttons: 30, 60, 300, 900, 3600;
+                                        // default: 60
+        "unit": "bytes",                // "bytes" or "packets"; default: "bytes"
+    },
+
+    // --- Exports ------------------------------------------------------------------
+
+    // Where nex-report-*.csv and nex-capture-*.pcap go; "" for ~/Downloads. default: ""
+    "export_dir": "/Users/me/captures",
+
+  // What Nex measures about itself; nothing leaves the machine (telemetry.md).
+  "telemetry": {
+    "metrics": true,     // latencies, counts and gauges, in memory for the session
+    "diagnostics": true, // the event log, and crash and hang reports on disk
+    "hang_ms": 2000      // the main thread busy this long is a hang: 100..600000, 0 for none
+  }
+}

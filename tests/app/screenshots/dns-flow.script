@@ -1,0 +1,12 @@
+# documentation/screenshots/dns-flow.png: DNS questions and answers, read in the flow.
+size 1280 800
+action start-demo
+advance 45000
+action tab-inspect
+action focus-search
+text service:dns
+key down
+pick-note answer
+wait 2000
+shot @DIR@/dns-flow.bmp
+quit

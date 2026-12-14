@@ -1,0 +1,11 @@
+# documentation/screenshots/overview-catppuccin.png: the Overview in catppuccin-mocha, a
+# five-minute range.
+size 1280 800
+action theme:14
+expect theme catppuccin-mocha
+action chart-range:300
+action start-demo
+advance 240000
+wait 2000
+shot @DIR@/overview-catppuccin.bmp
+quit

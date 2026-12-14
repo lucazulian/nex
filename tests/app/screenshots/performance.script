@@ -1,0 +1,15 @@
+# documentation/screenshots/performance.png: the status bar's meters and the performance panel,
+# after half a minute of real time with the demo on screen.
+size 1280 800
+action start-demo
+advance 40000
+action tab-inspect
+action sort:1
+key down
+wait 20000
+key cmd-1
+wait 25000
+action toggle-performance
+wait 2000
+shot @DIR@/performance.bmp
+quit

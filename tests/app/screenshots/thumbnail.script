@@ -1,0 +1,8 @@
+# documentation/screenshots/thumbnail.png: the thumbnail mode.
+size 1280 800
+action start-demo
+advance 50000
+action toggle-thumbnail
+wait 2000
+shot @DIR@/thumbnail.bmp
+quit

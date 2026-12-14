@@ -1,0 +1,12 @@
+# documentation/screenshots/details.png: a connection's details, a favorite host.
+size 1280 800
+action start-demo
+advance 45000
+action toggle-favorite:1
+action tab-inspect
+action sort:1
+action select-conn:0
+action detail-page:1
+wait 2000
+shot @DIR@/details.bmp
+quit

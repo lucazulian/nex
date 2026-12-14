@@ -1,0 +1,12 @@
+# documentation/screenshots/conversation.png: an HTTP conversation in clear, put back together.
+size 1280 800
+action start-demo
+advance 45000
+action tab-inspect
+action focus-search
+text tracker
+key down
+action detail-page:1
+wait 2000
+shot @DIR@/conversation.bmp
+quit

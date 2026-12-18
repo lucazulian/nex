@@ -33,7 +33,7 @@ Two forms must be the only arguments:
 
 | Command | Effect |
 | --- | --- |
-| `nex --version` | Prints `nex VERSION+CHANNEL.N.COMMIT`, for example `nex 0.1.0+release.42.0123456789ab`: the version, `release` or `debug`, the number of commits and the commit's first 12 characters, with `.modified` when the build had uncommitted changes. Exits |
+| `nex --version` | Prints `nex VERSION+CHANNEL.N.COMMIT`, for example `nex 0.2.0+release.42.0123456789ab`: the version, `release` or `debug`, the number of commits and the commit's first 12 characters, with `.modified` when the build had uncommitted changes. Exits |
 | `nex --write-icon PATH SIZE` | Draws Nex's logo, `SIZE` pixels square (16 to 2048), into the PNG file `PATH`, and exits. `make app` and the Nix package make the icons this way |
 
 An unknown argument, or one that lacks its value, prints the usage and exits with status 2.

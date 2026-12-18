@@ -13,6 +13,86 @@ A network traffic monitor written from scratch in C11. One executable (`nex`), p
 - The README's "State" table says what each part has been checked with. Do not present a part
   as checked on something it was not run on (Linux live capture is not, yet).
 
+## Software Philosophy
+
+Simplicity is the primary design constraint. Code is read far more often than it is written:
+optimize for the next person who has to understand, change, or delete it.
+
+### Simplicity first
+
+- Choose the simplest solution that fully solves the problem. Do not add abstractions, layers,
+  configuration options, or extension points for needs that do not exist yet.
+- Never build on top of complexity. If the code you need to touch is too complex to change
+  safely, do not work around it and do not add another special case. Either:
+  1. refactor it first, preserving behavior exactly, in a separate step from the functional
+     change; or
+  2. stop and ask, if the refactor is large, risky, or outside the scope of the task.
+- Treat growing complexity as a signal that the design is wrong, not as a cost to absorb. Deep
+  nesting, long functions, flag parameters, and scattered special cases all mean: step back
+  and simplify.
+- Prefer deleting code to adding it. The best change is often the one that removes a concept.
+- Prefer boring, explicit code over clever code. Avoid indirection, metaprogramming, and
+  implicit behavior unless they clearly pay for themselves.
+
+### Changing features
+
+- Before modifying a feature, understand the full flow end to end: who triggers it, what data
+  moves through it, and what the outcome should be.
+- Design the change around the flow as it should be: streamlined and coherent from the user's
+  and the system's point of view. Do not bolt a patch onto the existing path if the result is
+  a flow that no one would design on purpose.
+- If the request, implemented literally, would produce an awkward, redundant, or inconsistent
+  flow, say so and propose a better one before writing code.
+- When a change makes existing steps, branches, or code paths obsolete, remove them. Do not
+  leave dead paths, unused parameters, or compatibility shims without a stated reason.
+- If requirements are ambiguous or contradict the existing behavior, ask. Do not guess and
+  encode the guess.
+
+### Readability
+
+- Names carry the design. Use precise, intention-revealing names from the domain; rename when
+  the meaning changes.
+- Keep functions and modules small and focused on one responsibility, at one level of
+  abstraction.
+- Make control flow obvious: early returns over nested conditionals, explicit data flow over
+  hidden state, no surprising side effects.
+- Comments explain why, not what. If a comment is needed to explain what the code does,
+  simplify the code instead.
+- Follow the conventions already present in the codebase. Consistency beats personal
+  preference.
+
+### Maintainability
+
+- Keep changes small, focused, and reviewable. Never mix refactoring and behavior changes in
+  the same step.
+- Avoid duplication of knowledge, but do not abstract prematurely: tolerate a little
+  repetition until the common shape is clear.
+- Minimize coupling. Depend on narrow, explicit interfaces; keep state and side effects at the
+  edges; keep core logic pure where practical.
+- Make invalid states hard to represent. Validate at the boundaries, then trust the data
+  inside.
+- Handle errors explicitly and close to where they can be acted on. Never swallow errors
+  silently, and never add fallbacks that hide a real failure.
+- Add a dependency only when it clearly outweighs the cost of owning it.
+
+### Correctness and verification
+
+- Behavior-preserving refactors must be proven as such: existing tests pass unchanged. If
+  there are no tests covering the code, add them before refactoring.
+- Test behavior, not implementation details. Tests should survive a refactor.
+- Measure before optimizing for performance. Do not trade clarity for speed without evidence
+  that it matters.
+- Leave the code you touch a little better than you found it, within the scope of the task.
+
+### When in doubt
+
+Stop and ask rather than proceeding when:
+
+- the simplest correct solution requires changing more than the task asked for;
+- a necessary refactor is larger than the change itself;
+- the requested behavior conflicts with a sensible flow or with existing behavior;
+- you are about to add complexity that you cannot justify in one sentence.
+
 ## Commands
 
 | Command | What it does |
@@ -129,3 +209,12 @@ Source files are listed by hand in `CMakeLists.txt`.
 - **An icon**: an SVG in `icons/` (24-unit view box, strokes 1.8 wide with round ends, as the others), a name in `UiIcon` and
   in `k_ui_icons` (`src/app/icons.c`), in the same order.
 - **A service**: a row in `k_services` (`net/services.c`), in port order (a test checks it).
+- **A dependency brought up to date**: when a feature leans on something Nex does not write
+  itself, check first whether it is up to date and whether a newer version is one the feature
+  needs (a fix for a bug the feature would hit, a function or behaviour it wants). That covers
+  SDL3, FreeType and HarfBuzz, the actions and the `clang-format` version pinned in
+  `.github/workflows/ci.yml`, the image and packages of `packaging/ci/Dockerfile`, and the
+  inputs of `packaging/nix/package.nix`. Read the release notes for breaking changes, change
+  the version everywhere it is written (`grep -rn` the old number outside `build/`), and run
+  the checks of "What to run before calling a change done". Say which dependencies were left
+  behind, and why.
